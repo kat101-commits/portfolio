@@ -93,7 +93,7 @@ function ProjectGrid() {
       <ProjectCard
         title="Solace"
         dateRange="July 2026 - Present"
-        description="Took the platform physicians run every visit on from V1 to V2, turning a checklist of tools into one connected experience."
+        description="Designing the tools and flows that doctors use for their practice to help Medicare patients get the care they deserve"
         href="/solace"
       >
         <SolaceArt variant="card" />
