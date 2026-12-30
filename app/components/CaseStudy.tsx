@@ -2,10 +2,10 @@ import Image from "next/image";
 
 import SectionNav, { type NavSection } from "./SectionNav";
 
-/* The short case-study layout shared by /solace and /bcg: full-width
+/* The case-study layout shared by /solace, /bcg and /selfserve: full-width
    artwork, a sticky section nav in the left margin, and an 880px column. */
 
-const SECTIONS: NavSection[] = [
+const DEFAULT_SECTIONS: NavSection[] = [
   { id: "overview", label: "Overview" },
   { id: "impact", label: "Impact" },
 ];
@@ -15,13 +15,18 @@ export default function CaseStudy({
   title,
   titleClassName = "",
   meta,
+  sections = DEFAULT_SECTIONS,
+  underNda = true,
   children,
 }: {
   hero: React.ReactNode;
   title: string;
   titleClassName?: string;
   meta: { label: string; value: string }[];
-  /** Should contain sections with the ids "overview" and "impact". */
+  /** Side-nav entries. "overview" is the title block; the children should
+   *  contain an element for each other id. */
+  sections?: NavSection[];
+  underNda?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -30,7 +35,7 @@ export default function CaseStudy({
 
       <div className="relative">
         <div className="absolute inset-y-0 left-[6px] pt-[38px] max-md:hidden">
-          <SectionNav sections={SECTIONS} />
+          <SectionNav sections={sections} />
         </div>
 
         <div className="pt-10 md:pl-[clamp(136px,18%,236px)] max-md:pt-8">
@@ -55,7 +60,7 @@ export default function CaseStudy({
         </div>
       </div>
 
-      <NdaNotice />
+      {underNda ? <NdaNotice /> : null}
     </article>
   );
 }

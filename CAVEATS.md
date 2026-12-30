@@ -5,7 +5,7 @@ Running list of fidelity gaps and polish items to revisit. Add to this as new is
 ## Typography
 
 - **Helvetica** → the main text face (`font-helvetica`) uses the visitor's own Helvetica Neue / Helvetica, falling back to Arimo (metric-compatible, self-hosted by `next/font`) on Windows and Android.
-- **Instrument Sans** (`font-sans`) is still the default on `/selfserve`, and is used for the active nav item and the case studies' section nav.
+- **Instrument Sans** (`font-sans`) is used for the active nav item and the case studies' section nav.
 
 ## Home page (`/`)
 
@@ -35,16 +35,13 @@ Running list of fidelity gaps and polish items to revisit. Add to this as new is
 
 ## BCG page (`/bcg`)
 
-- **Shared layout** — `/bcg` and `/solace` both use `CaseStudy`, on the Solace frame's spacing. The BCG frame differs by a few px in places.
+- **Shared layout** — `/bcg`, `/solace` and `/selfserve` use `CaseStudy`, on the Solace frame's spacing. The BCG frame differs by a few px in places.
 - **Photo gallery** is clipped at the 880px column like the frame, and scrolls (with arrows) to reach the team photos.
 
 ## SelfServe page (`/selfserve`)
 
-- **Satoshi fallback** → the title "SelfServe" uses Satoshi Bold in Figma (83px, paid foundry typeface, not on Google Fonts). I'm rendering with `font-sans font-bold` (Instrument Sans 700). Drop a `.woff2` in `public/fonts/` and wire via `next/font/local` to match Figma exactly.
-- **4 video placeholders** await mp4s: hero (1260×678), Feature 1 / 2 / 3 (each 707×500). Pass `src` props to the `VideoPlaceholder` calls in `app/selfserve/page.tsx` and drop files into `public/videos/`.
-- **Tools cluster + AI flowchart** use pixel positions matching Figma's 1076-wide left-panel column. Pixel-faithful at 1440 viewport; crops below.
-- **Case-study color palette inlined** — `#0e361e` (title), `#eafbe1` (mint), `#009516` (emerald), `#e6ded6` (beige before), `#5d5a54` (beige border), `#e5f2db` (green after), `#27452e` (green border), `#fafafa` (tools bg). Lives in a local `COLORS` const in `app/selfserve/page.tsx`. If these recur across other case studies, promote to `globals.css` tokens.
-- **Lessons timeline line offset** — the connecting line uses `top: 15px; bottom: -47px` to bridge the gap-10 (40px) between rows. Works as long as the lessons section uses `gap-10`; if you change the gap, retune the `-bottom` offset to `-(gap + 7)`.
+- **No Figma frame** — it uses the `CaseStudy` layout from `/solace` and `/bcg`, with the write-up from the earlier, longer version of the page.
+- **Hero video** is cropped to the shared 1312 × 480 hero.
 
 ## Mobile responsive
 
