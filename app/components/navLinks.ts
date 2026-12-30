@@ -14,7 +14,7 @@ export type NavLink = {
 
 export const LINKS: NavLink[] = [
   { href: "/", label: "Work" },
-  { href: "/playground", label: "Playground" },
+  { href: "/playground", label: "Play" },
   { href: "/about", label: "About Me" },
   {
     href: "https://drive.google.com/file/d/1COw_L9ivcYvUVRYFrXvN7N5sBB4-KJBy/view?usp=sharing",
@@ -24,6 +24,8 @@ export const LINKS: NavLink[] = [
   },
 ];
 
+const CASE_STUDIES = ["/solace", "/bcg", "/selfserve"];
+
 // The /preview routes are Figma-fidelity ports of real pages living at a
 // different URL (e.g. /preview/about is the /about redesign), so a plain
 // path match would never highlight anything there. Stripping the prefix
@@ -32,6 +34,7 @@ export function isActive(pathname: string, href: string) {
   const path = pathname.startsWith("/preview")
     ? pathname.slice("/preview".length) || "/"
     : pathname;
-  if (href === "/") return path === "/";
+  // Case studies belong to Work, so it stays lit while reading one.
+  if (href === "/") return path === "/" || CASE_STUDIES.includes(path);
   return path === href || path.startsWith(`${href}/`);
 }
