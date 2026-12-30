@@ -1,0 +1,94 @@
+/* Timings follow the Figma prototype "Solace · A signature with a wink".
+   Without JavaScript, or with reduced motion, only the logo shows. */
+
+.handwriting,
+.flourish {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .handwriting,
+  .flourish {
+    display: inline;
+  }
+
+  .handwriting,
+  .pen,
+  .flourish,
+  .logo {
+    animation-fill-mode: both;
+    animation-play-state: paused;
+    animation-timing-function: linear;
+  }
+
+  .signature[data-writing] :is(.handwriting, .pen, .flourish, .logo) {
+    animation-play-state: running;
+  }
+
+  /* Delay and duration are set per letter. */
+  .pen {
+    animation-name: appear, draw;
+    animation-timing-function: linear, ease-in-out;
+  }
+
+  .flourish {
+    animation-name: appear, swash, vanish;
+    animation-delay: 908ms, 908ms, 2442ms;
+    animation-duration: 30ms, 470ms, 41ms;
+    /* "vanish" must not hold the swash visible before it starts. */
+    animation-fill-mode: both, both, forwards;
+  }
+
+  .logo {
+    animation-name: appear;
+    animation-delay: 2442ms;
+    animation-duration: 41ms;
+  }
+
+  .handwriting {
+    animation-name: vanish;
+    animation-delay: 2483ms;
+    animation-duration: 43ms;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+  }
+}
+
+@keyframes swash {
+  0% {
+    stroke-dasharray: 0 1;
+    animation-timing-function: ease-in;
+  }
+  16.4% {
+    stroke-dasharray: 0.15 1;
+  }
+  45.2% {
+    stroke-dasharray: 0.4 1;
+  }
+  76.7% {
+    stroke-dasharray: 0.7 1;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+  }
+}
