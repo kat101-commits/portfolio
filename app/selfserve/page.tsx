@@ -69,7 +69,9 @@ function Point({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-const PANEL = "rounded-[4px] border border-solid border-rule bg-[#f6f8ff]";
+/* SelfServe's own greens, for the diagrams. */
+const MINT_BOX = "rounded-[4px] border border-solid border-[#009516] bg-[#eafbe1]";
+const SAGE_BOX = "rounded-[4px] border border-solid border-[#27452e] bg-[#e5f2db]";
 
 /* ── Overview ─────────────────────────────────────────────────────────── */
 
@@ -129,7 +131,7 @@ function Problem() {
         data repeatedly, and hunting for information across systems.
       </p>
       <div
-        className={`${PANEL} flex items-center justify-center gap-16 px-6 py-10 max-lg:gap-8 max-md:gap-3 max-md:px-3 max-md:py-6`}
+        className="flex items-center justify-center gap-16 rounded-[4px] bg-[#fafafa] px-6 py-10 max-lg:gap-8 max-md:gap-3 max-md:px-3 max-md:py-6"
       >
         <ToolColumn tools={TOOLS_LEFT} outward="lg:-translate-x-[16%]" />
         <Image
@@ -159,12 +161,12 @@ function ToolColumn({
           key={tool.name}
           /* With room to spare, the middle tool steps outward so the six
              ring the figure. */
-          className={`rounded-[4px] border border-solid border-rule bg-white px-4 py-2 text-center max-lg:px-1 ${
+          className={`${MINT_BOX} px-4 py-2 text-center max-lg:px-1 ${
             i === 1 ? outward : ""
           }`}
         >
           <p className="max-md:text-[13px]">{tool.name}</p>
-          <p className="text-[12px] leading-[1.4] text-muted">{tool.product}</p>
+          <p className="text-[12px] leading-[1.4]">{tool.product}</p>
         </li>
       ))}
     </ul>
@@ -192,7 +194,7 @@ function Analysis() {
           {GAPS.map((gap) => (
             <li
               key={gap}
-              className={`${PANEL} flex min-h-[120px] items-end p-4 text-[14px] leading-[1.45]`}
+              className={`${MINT_BOX} flex min-h-[120px] items-end p-4 text-[14px] leading-[1.45]`}
             >
               {gap}
             </li>
@@ -256,12 +258,16 @@ function Flow({
             <div
               className={`w-full px-4 py-3 ${
                 highlighted
-                  ? PANEL
+                  ? SAGE_BOX
                   : "rounded-[4px] border border-solid border-[#e5e5e5] bg-[#fafafa]"
               }`}
             >
               <p>{step.action}</p>
-              <p className="text-[14px] leading-[1.45] text-muted">{step.detail}</p>
+              <p
+                className={`text-[14px] leading-[1.45] ${highlighted ? "" : "text-muted"}`}
+              >
+                {step.detail}
+              </p>
             </div>
             <Image src="/images/selfserve/arrow.svg" alt="" width={15} height={51} />
           </li>
