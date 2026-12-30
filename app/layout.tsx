@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Arimo,
   Instrument_Sans,
   Instrument_Serif,
   Ma_Shan_Zheng,
@@ -14,6 +15,14 @@ import Footer from "./components/Footer";
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
+});
+
+/* Metric-compatible stand-in for Helvetica on devices that don't ship it
+   (Windows, Android). See --font-helvetica in globals.css. */
+const arimo = Arimo({
+  variable: "--font-arimo",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -47,23 +56,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${maShanZheng.variable} h-full antialiased`}
+      className={`${arimo.variable} ${instrumentSans.variable} ${instrumentSerif.variable} ${maShanZheng.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
-        {/* No hairlines drawn here anymore — the Hero band (app/page.tsx)
-            now draws every line for the whole banner, including the ones
-            that visually run past this header, so there is exactly one
-            line at each position instead of this header and Hero each
-            drawing their own copy where they used to meet. */}
-        {/* Both navs live here so the row sits in the same place on every
-            page — including ones with no band of their own. The bands
-            tuck up under this via .tuck-under-header, so their wash and
-            rules still run behind it. */}
-        <header className="relative z-50 mx-auto w-full max-w-frame px-page pt-[29px] pb-4 max-md:px-6 max-md:pt-[41px] max-md:pb-0">
+        {/* Fixed height, so a page can run its own background behind the
+            nav with .tuck-under-header. */}
+        <header className="relative z-50 mx-auto h-[var(--spacing-header)] w-full max-w-frame px-16 pt-[51px] max-md:px-6 max-md:pt-[34px]">
           <Nav />
           <MobileTopNav />
         </header>
-        <main className="flex-1 w-full max-md:pb-[200px]">{children}</main>
+        <main className="flex-1 w-full">{children}</main>
         <Footer />
         <Analytics />
         <SpeedInsights />

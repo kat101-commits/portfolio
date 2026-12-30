@@ -7,22 +7,25 @@ const IMAGES = [
   {
     src: "/images/bcg/badge.png",
     alt: "BCG work badge",
-    aspectRatio: "200/232",
+    width: 235,
     caption: "My work badge",
   },
   {
     src: "/images/bcg/team-1.png",
     alt: "BCG team",
-    aspectRatio: "2274/1706",
+    width: 363,
     caption: "Meet the team - TV tinted out for privacy reasons",
   },
   {
     src: "/images/bcg/team-2.png",
     alt: "Team dinner at Coquette",
-    aspectRatio: "1239/929",
+    width: 363,
     caption: "Team Dinner at Coquette!",
   },
 ];
+
+/* Slightly less than one photo, so an arrow never skips past one. */
+const STEP = 260;
 
 export default function ImageGallery() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -49,36 +52,34 @@ export default function ImageGallery() {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollBy({
-      left: direction === "left" ? -el.clientWidth : el.clientWidth,
+      left: direction === "left" ? -STEP : STEP,
       behavior: "smooth",
     });
   };
 
   return (
-    <div className="relative w-[431px] shrink-0 max-md:w-[250px]">
+    <div className="relative w-full">
       <div
         ref={scrollRef}
-        className="overflow-x-auto scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="overflow-x-auto scroll-smooth snap-x snap-proximity [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="flex items-start gap-6 max-md:gap-3">
+        <div className="flex items-start gap-6 max-md:gap-4">
           {IMAGES.map((img) => (
             <figure
               key={img.src}
-              className="flex w-[431px] shrink-0 snap-start flex-col gap-4 max-md:w-[250px] max-md:gap-2"
+              className="flex shrink-0 snap-start flex-col gap-3"
+              style={{ width: img.width }}
             >
-              <div
-                className="relative w-full overflow-hidden rounded-[8px]"
-                style={{ aspectRatio: img.aspectRatio }}
-              >
+              <div className="relative h-[272px] w-full overflow-hidden rounded-[4px]">
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
-                  sizes="(min-width: 768px) 431px, 250px"
+                  sizes={`${img.width}px`}
                   className="object-cover"
                 />
               </div>
-              <figcaption className="text-subtext">{img.caption}</figcaption>
+              <figcaption className="text-[12px] italic leading-[14px] text-black">{img.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -115,7 +116,7 @@ function Arrow({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`absolute ${position} top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:bg-white hover:scale-105 disabled:pointer-events-none disabled:opacity-0`}
+      className={`absolute ${position} top-[136px] z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:bg-white hover:scale-105 disabled:pointer-events-none disabled:opacity-0`}
     >
       <svg
         viewBox="0 0 24 24"
