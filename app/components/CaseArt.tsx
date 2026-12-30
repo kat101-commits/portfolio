@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import SolaceSignature from "./SolaceSignature";
+
 /* The branded artwork for each case study, in the two crops the design
    uses: the home-page card (616 × 460) and the case-study hero
    (1312 × 480). Everything is positioned as a fraction of its frame, so a
@@ -87,12 +89,18 @@ export function SolaceArt({ variant }: { variant: Variant }) {
         className="absolute border border-solid border-[#d7a13b]"
         style={place(hairline, variant)}
       />
-      <Layer
-        src={`/images/case/${variant === "card" ? "card-" : ""}logo-solace.svg`}
-        alt="Solace"
-        box={logo}
-        variant={variant}
-      />
+      {variant === "card" ? (
+        <div className="absolute" style={place(logo, variant)}>
+          <SolaceSignature />
+        </div>
+      ) : (
+        <Layer
+          src="/images/case/logo-solace.svg"
+          alt="Solace"
+          box={logo}
+          variant={variant}
+        />
+      )}
     </Frame>
   );
 }

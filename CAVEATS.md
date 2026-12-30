@@ -10,7 +10,7 @@ Running list of fidelity gaps and polish items to revisit. Add to this as new is
 ## Home page (`/`)
 
 - **Hero** positions are Figma frame px times `--u` (one frame px at the hero's current width), so the composition scales down to 768px; below that it stacks.
-- **Solace card description** was written from the Solace case study, because the Figma frame repeats BCG's copy there.
+- **Solace card** writes its logo on once, when it scrolls into view; the Figma prototype loops.
 - **SelfServe card** keeps its video and tag; the Figma frame has a grey placeholder.
 - **Card type** is the frame's first-row size (20 / 12px) on all four cards; the frame's second row is 24 / 14px.
 
