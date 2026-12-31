@@ -30,11 +30,11 @@ export default function CaseStudy({
   children: React.ReactNode;
 }) {
   return (
-    <article className="mx-auto w-full max-w-frame px-16 pt-12 pb-12 font-helvetica text-ink max-md:px-6 max-md:pt-6">
+    <article className="mx-auto w-full max-w-frame px-16 pt-2 pb-12 font-helvetica text-ink max-md:px-6">
       {hero}
 
       <div className="relative">
-        <div className="absolute inset-y-0 left-[6px] pt-[38px] max-md:hidden">
+        <div className="absolute inset-y-0 left-[6px] pt-[78px] max-md:hidden">
           <SectionNav sections={sections} />
         </div>
 
@@ -71,7 +71,7 @@ export function Label({ children }: { children: React.ReactNode }) {
 
 function NdaNotice() {
   return (
-    <aside className="mx-auto mt-[72px] flex w-full max-w-[880px] items-start gap-4 rounded-[4px] border border-solid border-rule bg-[#f6f8ff] px-6 py-4 max-md:mt-12">
+    <aside className="mx-auto mt-[72px] flex w-full max-w-[880px] items-start gap-4 rounded-[4px] border border-solid border-rule bg-[#fcfbf8] px-6 py-4 max-md:mt-12">
       <Image src="/images/case/lock.svg" alt="" width={16} height={16} className="shrink-0" />
       <div className="flex flex-col gap-2">
         <p className="text-[12px] leading-[14px] text-muted">Under NDA</p>

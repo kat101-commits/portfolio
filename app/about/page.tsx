@@ -1,30 +1,31 @@
 import Image from "next/image";
 
-/* Figma "About Me" (node 536:5750). Laid out against the 1440 frame: a
-   hairline grid whose two outer verticals run from the nav to the footer,
-   with every horizontal except the last spanning the full window. */
+/* Figma "About Me" (node 536:5750). Laid out against the 1440 frame: an
+   open intro, then a hairline grid whose two outer verticals run down to
+   the footer. Its horizontals span the full window except the last. */
 
 export default function About() {
   return (
-    <div className="relative pt-[10px] font-helvetica text-black">
-      <div className="pointer-events-none absolute inset-x-0 top-[10px] bottom-0 mx-auto w-full max-w-frame">
-        <div className="absolute inset-y-0 left-16 border-l border-solid border-rule max-md:left-6" />
-        <div className="absolute inset-y-0 right-16 border-r border-solid border-rule max-md:right-6" />
-      </div>
-
+    <div className="font-helvetica text-black">
       <Intro />
-      <Experience />
-      <Snapshots />
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-0 mx-auto w-full max-w-frame">
+          <div className="absolute inset-y-0 left-16 border-l border-solid border-rule max-md:left-6" />
+          <div className="absolute inset-y-0 right-16 border-r border-solid border-rule max-md:right-6" />
+        </div>
+        <Experience />
+        <Snapshots />
+      </div>
     </div>
   );
 }
 
 function Intro() {
   return (
-    <section className="border-t border-solid border-rule">
-      <div className="mx-auto grid w-full max-w-frame grid-cols-2 px-16 max-md:grid-cols-1 max-md:px-6 md:min-h-[478px]">
-        <figure className="flex flex-col items-center gap-[42px] border-r border-solid border-rule pt-[58px] pb-10 max-md:gap-8 max-md:border-r-0 max-md:pt-10 max-md:pb-6 md:pl-[12.6%]">
-          <div className="relative aspect-[364.776/323.936] w-[63.7%] rotate-[2.3deg] overflow-hidden max-md:w-[80%]">
+    <section>
+      <div className="mx-auto grid w-full max-w-frame grid-cols-2 px-16 max-md:grid-cols-1 max-md:px-6 md:min-h-[488px]">
+        <figure className="flex flex-col items-center gap-[22px] pt-9 pb-10 max-md:gap-8 max-md:pt-6 max-md:pb-6 md:pl-[21.2%]">
+          <div className="relative aspect-[364.776/323.936] w-[70.6%] rotate-[2.3deg] overflow-hidden max-md:w-[80%]">
             <Image
               src="/images/about/graduation.jpg"
               alt="Katherine in a graduation stole, sitting on Northeastern’s Krentzman Quadrangle sign"
@@ -32,15 +33,15 @@ function Intro() {
               height={974}
               sizes="(min-width: 768px) 430px, 90vw"
               preload
-              className="absolute top-0 left-[-8.65%] h-[108.98%] w-[116.65%] max-w-none"
+              className="absolute top-[-6.49%] left-[-21.97%] h-[129.5%] w-[138.61%] max-w-none"
             />
           </div>
-          <Caption>graduation</Caption>
+          <Caption className="md:-translate-x-3">graduation</Caption>
         </figure>
 
-        <div className="flex max-w-[538px] flex-col gap-3 pt-[66px] pb-10 max-md:px-5 max-md:pt-4 md:pl-[clamp(24px,4vw,58px)]">
+        <div className="flex max-w-[492px] flex-col gap-3 pt-11 pb-10 max-md:px-5 max-md:pt-4 md:pl-3">
           <h1 className="text-[24px] leading-[1.35]">Hi, I&rsquo;m Katherine</h1>
-          <div className="flex flex-col gap-[1.45em] text-[16px] leading-[1.45]">
+          <div className="flex flex-col gap-[1.45em] text-[15px] leading-[1.45]">
             <p>
               I find joy in designing systems. I love figuring out how
               everything connects from the moment of how do we address this
@@ -92,10 +93,10 @@ function Experience() {
   return (
     <section className="border-y border-solid border-rule">
       <div className="mx-auto flex w-full max-w-frame px-16 max-lg:flex-col max-md:px-6">
-        <h2 className="w-[219px] shrink-0 border-r border-solid border-rule pt-[17px] pl-[7px] text-[32px] leading-[38px] max-lg:w-full max-lg:border-r-0 max-md:pl-5">
+        <h2 className="w-[232px] shrink-0 border-r border-solid border-rule pt-[17px] pl-[7px] text-[32px] leading-[38px] max-lg:w-full max-lg:border-r-0 max-md:pl-5">
           Experience
         </h2>
-        <ul className="flex flex-1 flex-col gap-4 pt-[17px] pr-[9px] pb-[23px] pl-[84px] max-lg:pl-[7px] max-md:gap-5 max-md:px-5">
+        <ul className="flex flex-1 flex-col gap-4 pt-[17px] pr-[9px] pb-[23px] pl-[71px] max-lg:pl-[7px] max-md:gap-5 max-md:px-5">
           {EXPERIENCE.map((e) => (
             <li
               key={e.role}
@@ -130,7 +131,7 @@ const SNAPSHOTS = [
     src: "/images/about/solo-traveling.jpg",
     alt: "Katherine taking a selfie by the Seine with the Eiffel Tower behind",
     caption: "solo traveling",
-    cx: 140.8,
+    cx: 128.4,
     cy: 178.2,
     w: 195.07,
     rotate: 4.86,
@@ -140,41 +141,41 @@ const SNAPSHOTS = [
     src: "/images/about/phone-eats-first.jpg",
     alt: "A Korean meal spread across a dark table",
     caption: "phone doesn’t eat first",
-    cx: 368.3,
-    cy: 174,
+    cx: 387.3,
+    cy: 172,
     w: 194.68,
     rotate: 0,
-    captionX: 373,
+    captionX: 376,
   },
   {
     src: "/images/about/blizzard.jpg",
     alt: "Friends posing in the snow on a city street at night",
     caption: "blizzard",
-    cx: 628.1,
-    cy: 174,
+    cx: 658.1,
+    cy: 164,
     w: 203.66,
     rotate: -5.02,
-    captionX: 627,
+    captionX: 646,
   },
   {
     src: "/images/about/matcha.jpg",
     alt: "Four layered matcha drinks on a cafe counter",
     caption: "matcha",
-    cx: 904.4,
-    cy: 165,
+    cx: 933.4,
+    cy: 162,
     w: 208.95,
     rotate: 1.47,
-    captionX: 899,
+    captionX: 926,
   },
   {
     src: "/images/about/marvel.jpg",
     alt: "A movie theater hallway lined with screening signs",
     caption: "Big marvel fan",
-    cx: 1159.4,
-    cy: 171.3,
+    cx: 1188.8,
+    cy: 171.8,
     w: 202.5,
     rotate: 2.78,
-    captionX: 1172.5,
+    captionX: 1200.5,
   },
 ];
 
@@ -204,7 +205,7 @@ function Snapshots() {
                 }}
               />
               <Caption
-                className="absolute top-[83.4%] -translate-x-1/2"
+                className="absolute top-[79.5%] -translate-x-1/2"
                 style={{ left: pct(s.captionX, SNAP_W) }}
               >
                 {s.caption}

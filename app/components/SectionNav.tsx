@@ -37,7 +37,7 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
 
   return (
     <nav aria-label="Sections" className="sticky top-10">
-      <ul className="flex flex-col items-start gap-4 font-sans text-[15px] leading-[20px]">
+      <ul className="flex flex-col items-start gap-3 text-[12px] leading-[16px]">
         {sections.map(({ id, label }) => {
           const isCurrent = id === active;
           return (
@@ -47,12 +47,12 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
                 aria-current={isCurrent ? "location" : undefined}
                 className={`flex items-center gap-[10px] ${
                   isCurrent
-                    ? "font-medium text-black"
+                    ? "text-black"
                     : "text-gray-2 transition-colors hover:text-black"
                 }`}
               >
                 {isCurrent ? (
-                  <span aria-hidden className="size-[10px] rounded-full bg-[#5160a4]" />
+                  <span aria-hidden className="size-2 rounded-full bg-[#5160a4]" />
                 ) : null}
                 {label}
               </a>

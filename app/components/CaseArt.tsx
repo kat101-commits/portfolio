@@ -121,7 +121,7 @@ const BCG: Record<
   }
 > = {
   card: {
-    middle: "#3c8c5a",
+    middle: "#64a67d",
     glows: [
       { src: "card-bcg-mint", box: { x: 248.8, y: -251, w: 518.8, h: 525 }, drift: motion.mint },
       { src: "card-bcg-lime", box: { x: -285.6, y: 31.2, w: 756, h: 577 }, drift: motion.lime },
