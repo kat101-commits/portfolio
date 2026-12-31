@@ -66,7 +66,7 @@ export default function CaseStudy({
 }
 
 export function Label({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-[12px] leading-[1.4] text-muted">{children}</h2>;
+  return <h2 className="text-[14px] leading-[1.4] text-muted">{children}</h2>;
 }
 
 function NdaNotice() {

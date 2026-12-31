@@ -37,7 +37,7 @@ Running list of fidelity gaps and polish items to revisit. Add to this as new is
 
 ## BCG page (`/bcg`)
 
-- **Shared layout** — `/bcg`, `/solace` and `/selfserve` use `CaseStudy`, on the Solace frame's spacing. The BCG frame differs by a few px in places.
+- **Shared layout** — `/bcg`, `/solace` and `/selfserve` use `CaseStudy`, on the Solace frame's spacing. The BCG frame differs by a few px in places. Section labels are 14px and body text 18px, where the frames still have 12 and 16.
 - **Photo gallery** is clipped at the 880px column like the frame, and scrolls (with arrows) to reach the team photos.
 
 ## SelfServe page (`/selfserve`)

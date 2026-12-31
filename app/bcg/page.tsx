@@ -25,7 +25,7 @@ export default function BCG() {
     >
       <section className="-mt-2 flex flex-col gap-2">
         <Label>Overview</Label>
-        <p className="text-[16px] leading-[1.45]">
+        <p className="text-[18px] leading-[1.45]">
           I interviewed consultants across North America, Europe and Asia to
           understand their day-to-day work: where their time goes, what slows
           them down, and where AI could genuinely help. I synthesized those
@@ -42,7 +42,7 @@ export default function BCG() {
           className="flex w-[536px] shrink-0 scroll-mt-10 flex-col gap-2 max-lg:w-full"
         >
           <Label>Impact</Label>
-          <div className="flex flex-col gap-10 text-[16px] leading-[1.3] max-md:gap-6">
+          <div className="flex flex-col gap-10 text-[18px] leading-[1.3] max-md:gap-6">
             {IMPACT.map((item) => (
               <p key={item}>{item}</p>
             ))}
@@ -50,7 +50,7 @@ export default function BCG() {
         </section>
 
         <section className="flex min-w-0 flex-1 flex-col gap-2 max-lg:w-full">
-          <h2 className="text-[16px] leading-[1.2] text-[#6b6b6b]">
+          <h2 className="text-[14px] leading-[1.2] text-[#6b6b6b]">
             Life at BCG
           </h2>
           <ImageGallery />

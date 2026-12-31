@@ -52,7 +52,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="flex scroll-mt-10 flex-col gap-2 text-body">
+    <section id={id} className="flex scroll-mt-10 flex-col gap-2 text-body-medium">
       <Label>{label}</Label>
       <div className="flex flex-col gap-8">{children}</div>
     </section>
@@ -77,7 +77,7 @@ const SAGE_BOX = "rounded-[4px] border border-solid border-[#27452e] bg-[#e5f2db
 
 function Overview() {
   return (
-    <section className="-mt-6 flex flex-col gap-2 text-body">
+    <section className="-mt-6 flex flex-col gap-2 text-body-medium">
       <Label>Overview</Label>
       <div className="flex flex-col gap-8">
         <p>
@@ -165,7 +165,7 @@ function ToolColumn({
             i === 1 ? outward : ""
           }`}
         >
-          <p className="max-md:text-[13px]">{tool.name}</p>
+          <p className="text-body max-md:text-[13px]">{tool.name}</p>
           <p className="text-[12px] leading-[1.4]">{tool.product}</p>
         </li>
       ))}
@@ -252,7 +252,7 @@ function Flow({
   return (
     <div className="flex flex-col gap-4">
       <h4 className="text-[12px] leading-[1.4] text-muted">{title}</h4>
-      <ol className="flex flex-col items-center gap-2 text-center">
+      <ol className="flex flex-col items-center gap-2 text-center text-body">
         {steps.map((step) => (
           <li key={step.action} className="flex w-full flex-col items-center gap-2">
             <div

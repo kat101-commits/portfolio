@@ -22,7 +22,7 @@ export default function Solace() {
     >
       <section className="-mt-6 flex flex-col gap-2">
         <Label>Overview</Label>
-        <p className="text-body">
+        <p className="text-body-medium">
           Solace&rsquo;s physician platform is where 150+ physicians run every
           visit: they meet the patient, document the visit, and review care
           plans afterward. When I joined, it was a tool engineers had built
@@ -35,7 +35,7 @@ export default function Solace() {
 
       <section id="impact" className="flex scroll-mt-10 flex-col gap-2">
         <Label>Impact</Label>
-        <div className="flex flex-col gap-6 text-[16px] leading-[1.3]">
+        <div className="flex flex-col gap-6 text-[18px] leading-[1.3]">
           {IMPACT.map((item) => (
             <p key={item}>{item}</p>
           ))}
