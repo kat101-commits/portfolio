@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import BasedIn from "./components/BasedIn";
 import { BcgArt, SolaceArt } from "./components/CaseArt";
+import Lotus from "./components/lotus/Lotus";
 import ProjectCard from "./components/ProjectCard";
 import VideoPlaceholder from "./components/VideoPlaceholder";
 
@@ -43,15 +44,7 @@ function Hero() {
         style={{ "--u": "calc(100cqw / 1440)" } as React.CSSProperties}
       >
         <div className="relative max-md:mx-auto max-md:w-[min(72%,320px)] md:absolute md:top-[83px] md:left-[33.75%] md:w-[31.53%]">
-          <Image
-            src="/images/home/lotus.png"
-            alt="A lotus arrangement growing from a shallow ceramic dish"
-            width={1054}
-            height={1340}
-            sizes="(min-width: 1440px) 454px, (min-width: 768px) 32vw, 320px"
-            preload
-            className="h-auto w-full"
-          />
+          <Lotus />
           <p
             lang="zh"
             className="absolute top-[47.6%] left-[79.1%] flex flex-col font-display text-[19px] leading-[1.5] text-black max-lg:text-[15px]"
@@ -69,14 +62,14 @@ function Hero() {
           <h1 className="text-[20px] leading-[24px] text-black">
             Katherine Zhang
           </h1>
-          <p className="text-[16px] leading-[1.4] text-gray-2 max-lg:text-[14px]">
+          <p className="mt-1 text-[16px] leading-[1.4] text-gray-2 max-lg:text-[14px]">
             <BasedIn />
           </p>
         </div>
 
         <p
-          className="text-[16px] leading-[1.4] text-black md:absolute lg:left-[70.56%] md:top-[var(--text-top)] lg:w-[23.4%] max-lg:md:left-[67%] max-lg:md:right-16 max-lg:md:text-[14px]"
-          style={{ "--text-top": `calc(83px + ${u(309)})` } as React.CSSProperties}
+          className="text-[15px] leading-[1.4] text-black md:absolute lg:left-[70.56%] md:top-[var(--text-top)] lg:w-[23.4%] max-lg:md:left-[67%] max-lg:md:right-16 max-lg:md:text-[14px]"
+          style={{ "--text-top": `calc(83px + ${u(297)})` } as React.CSSProperties}
         >
           I&rsquo;m a product designer who thinks in flows and systems. I like
           working out how everything connects, then making it feel simple to
@@ -92,6 +85,7 @@ function ProjectGrid() {
     <section className="relative mx-auto grid w-full max-w-frame grid-cols-1 gap-x-8 gap-y-12 px-[88px] pt-10 pb-20 max-lg:px-16 max-md:px-6 max-md:pb-12 md:grid-cols-2">
       <ProjectCard
         title="Solace"
+        radiusClassName="rounded-[2px]"
         dateRange="July 2026 - Present"
         description="Designing the tools and flows that doctors use for their practice to help Medicare patients get the care they deserve"
         href="/solace"
@@ -101,8 +95,6 @@ function ProjectGrid() {
 
       <ProjectCard
         title="BCG"
-        tag="Internship 🌳"
-        tagClassName="bg-black/10 text-black"
         dateRange="July 2025 - December 2025"
         description="Designed AI tools for 9,000+ consultants and led global research shaping BCG's GenAI product strategy."
         href="/bcg"
@@ -122,8 +114,6 @@ function ProjectGrid() {
 
       <ProjectCard
         title="Apprenta"
-        tag="Internship 🌳"
-        tagClassName="bg-white/40 text-black"
         dateRange="May 2024 - July 2024"
         description="Created admin tools managing scholarship distribution across hospitals and aspiring healthcare workers."
         href="/apprenta"

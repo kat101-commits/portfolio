@@ -55,9 +55,10 @@ function Frame({
   children: React.ReactNode;
 }) {
   const { w, h } = FRAMES[variant];
+  // ProjectCard rounds the card crop itself.
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[4px]"
+      className={`relative w-full overflow-hidden ${variant === "hero" ? "rounded-[4px]" : ""}`}
       style={{ aspectRatio: `${w} / ${h}`, background }}
     >
       {children}
