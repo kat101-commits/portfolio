@@ -5,7 +5,7 @@ Running list of fidelity gaps and polish items to revisit. Add to this as new is
 ## Typography
 
 - **Helvetica** → the main text face (`font-helvetica`) uses the visitor's own Helvetica Neue / Helvetica, falling back to Arimo (metric-compatible, self-hosted by `next/font`) on Windows and Android.
-- **Instrument Sans** (`font-sans`) is used for the active nav item and the case studies' section nav.
+- **Instrument Sans** (`font-sans`) is used for the active nav item.
 
 ## Home page (`/`)
 
@@ -13,7 +13,7 @@ Running list of fidelity gaps and polish items to revisit. Add to this as new is
 - **Solace card** writes its logo on once, when it scrolls into view; the Figma prototype loops.
 - **Lotus** is a flat PNG in Figma. `lotus-layers.webp` is that PNG cut into plants, petals and dish, with the hidden parts painted in; `app/components/lotus/plants.ts` says where each piece goes. If the artwork changes, the layers need cutting again.
 - **SelfServe card** keeps its video; the Figma frame has a grey placeholder.
-- **BCG card** glows drift slowly on the home page only (`BcgArt.module.css`); the case-study hero is still.
+- **BCG card** glows drift slowly on the home page only (`BcgArt.module.css`); the case-study hero is still. Its colors follow that hero, not the home frame, which still has the darker greens.
 - **Card type** is the frame's first-row size (20 / 12px) on all four cards; the frame's second row is 24 / 14px.
 
 ## About page (`/about`)

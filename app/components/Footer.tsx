@@ -17,7 +17,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative w-full overflow-hidden border-t border-solid border-[#b4b4a4] bg-[#fdfcfb]"
+      className="relative w-full overflow-hidden border-t border-solid border-rule bg-[#fdfcfb]"
     >
       {/* The top of the home page's window light, cropped to a strip. */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-[441px] opacity-70">

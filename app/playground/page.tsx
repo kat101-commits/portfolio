@@ -75,15 +75,15 @@ const pct = (n: number, of: number) => `${(n / of) * 100}%`;
 
 export default function Playground() {
   return (
-    <section className="mx-auto w-full max-w-frame px-16 pt-[43px] pb-20 font-helvetica max-md:px-6 max-md:pt-6 max-md:pb-12">
-      <div className="border border-solid border-periwinkle">
+    <section className="mx-auto w-full max-w-frame px-16 pt-2 pb-[73px] font-helvetica max-md:px-6 max-md:pb-12">
+      <div className="border border-solid border-rule">
         {/* The frame reads "[insert title]"; this says "[work in progress]". */}
-        <div className="flex items-center justify-between whitespace-nowrap px-6 py-1.5 text-[12px] italic leading-[16px] text-periwinkle max-md:px-4">
+        <div className="flex items-center justify-between whitespace-nowrap px-6 py-1.5 text-[12px] italic leading-[16px] text-rule max-md:px-4">
           <p>[work in progress]</p>
           <p>[[time]]</p>
         </div>
 
-        <div className="border-t border-solid border-periwinkle bg-[#fdfefe]">
+        <div className="border-t border-solid border-rule bg-[#fdfefe]">
           <div
             className="relative max-md:hidden"
             style={{ aspectRatio: `${BODY_W} / ${BODY_H}` }}
