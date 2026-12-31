@@ -9,6 +9,8 @@ type ProjectCardProps = {
   /** Colours of the tag pill, when the artwork needs something other than
    *  the default white-on-dark. */
   tagClassName?: string;
+  /** Corner radius of the artwork. */
+  radiusClassName?: string;
   dateRange: string;
   description: string;
   /** Visual content (video, image, etc). Should fill its container. */
@@ -24,6 +26,7 @@ export default function ProjectCard({
   title,
   tag,
   tagClassName = "bg-black/40 text-white backdrop-blur-sm",
+  radiusClassName = "rounded-[4px]",
   dateRange,
   description,
   children,
@@ -44,7 +47,7 @@ export default function ProjectCard({
 
   const body = (
     <>
-      <div className="relative w-full overflow-hidden rounded-[4px]">
+      <div className={`relative w-full overflow-hidden ${radiusClassName}`}>
         {children}
         {tag ? (
           <span

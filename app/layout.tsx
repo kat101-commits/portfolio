@@ -61,7 +61,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col overflow-x-hidden">
         {/* Fixed height, so a page can run its own background behind the
             nav with .tuck-under-header. */}
-        <header className="relative z-50 mx-auto h-[var(--spacing-header)] w-full max-w-frame px-16 pt-[51px] max-md:px-6 max-md:pt-[34px]">
+        <header className="relative z-50 mx-auto h-[var(--spacing-header)] w-full max-w-frame px-16 pt-[39px] max-md:px-6 max-md:pt-[34px]">
           <Nav />
           <MobileTopNav />
         </header>
