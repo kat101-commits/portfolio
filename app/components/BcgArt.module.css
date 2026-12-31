@@ -1,0 +1,61 @@
+/* The home card's glows wander slowly around their place in the design.
+   Distances are % of each glow's own box. The loops have different
+   lengths, so the pattern doesn't visibly repeat. */
+
+.drift {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mint {
+    animation: mint 23s ease-in-out infinite;
+  }
+
+  .lime {
+    animation: lime 29s ease-in-out infinite;
+  }
+
+  .lightGreen {
+    animation: light-green 19s ease-in-out infinite;
+  }
+
+  .deepCorner {
+    animation: deep-corner 26s ease-in-out infinite;
+  }
+}
+
+@keyframes mint {
+  30% {
+    transform: translate(-20%, 12%) scale(1.08);
+  }
+  65% {
+    transform: translate(6%, 22%) scale(0.95);
+  }
+}
+
+@keyframes lime {
+  35% {
+    transform: translate(10%, -5%) scale(1.12);
+  }
+  70% {
+    transform: translate(-9%, 5%) scale(1.04);
+  }
+}
+
+@keyframes light-green {
+  30% {
+    transform: translate(-18%, -14%) scale(1.1);
+  }
+  70% {
+    transform: translate(-26%, 8%) scale(1);
+  }
+}
+
+@keyframes deep-corner {
+  35% {
+    transform: translate(20%, 10%) scale(1.1);
+  }
+  70% {
+    transform: translate(4%, 24%) scale(1.04);
+  }
+}

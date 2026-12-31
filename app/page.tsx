@@ -104,7 +104,6 @@ function ProjectGrid() {
 
       <ProjectCard
         title="SelfServe"
-        tag="Product Design 🛎️"
         dateRange="Jan 2026 - April 2026"
         description="Designed a PMS for boutique hotels, unifying fragmented operations with AI-powered automation."
         href="/selfserve"

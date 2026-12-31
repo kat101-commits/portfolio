@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import motion from "./BcgArt.module.css";
 import SolaceSignature from "./SolaceSignature";
 
 /* The branded artwork for each case study, in the two crops the design
@@ -32,14 +33,16 @@ function Layer({
   box,
   variant,
   alt = "",
+  className = "",
 }: {
   src: string;
   box: Box;
   variant: Variant;
   alt?: string;
+  className?: string;
 }) {
   return (
-    <div className="absolute" style={place(box, variant)}>
+    <div className={`absolute ${className}`} style={place(box, variant)}>
       <Image src={src} alt={alt} fill loading="eager" />
     </div>
   );
@@ -108,35 +111,51 @@ export function SolaceArt({ variant }: { variant: Variant }) {
 
 /* Glow boxes include the blur's spill past the ellipse, which is how the
    SVGs are exported. */
-const BCG: Record<Variant, { glows: { src: string; box: Box }[]; logo: Box }> = {
+const BCG: Record<
+  Variant,
+  {
+    /** Middle colour of the gradient behind the glows. */
+    middle: string;
+    glows: { src: string; box: Box; drift?: string }[];
+    logo: Box;
+  }
+> = {
   card: {
+    middle: "#3c8c5a",
     glows: [
-      { src: "card-bcg-mint", box: { x: 248.8, y: -251, w: 518.8, h: 525 } },
-      { src: "card-bcg-lime", box: { x: -285.6, y: 31.2, w: 756, h: 577 } },
-      { src: "card-bcg-light-green", box: { x: 291.92, y: 117, w: 518.8, h: 502 } },
-      { src: "card-bcg-deep-corner", box: { x: -193.2, y: -231, w: 478.8, h: 416 } },
+      { src: "card-bcg-mint", box: { x: 248.8, y: -251, w: 518.8, h: 525 }, drift: motion.mint },
+      { src: "card-bcg-lime", box: { x: -285.6, y: 31.2, w: 756, h: 577 }, drift: motion.lime },
+      { src: "card-bcg-light-green", box: { x: 291.92, y: 117, w: 518.8, h: 502 }, drift: motion.lightGreen },
+      { src: "card-bcg-deep-corner", box: { x: -193.2, y: -231, w: 478.8, h: 416 }, drift: motion.deepCorner },
     ],
     logo: { x: 145.68, y: 163.98, w: 324.632, h: 132.037 },
   },
   hero: {
+    middle: "#64a67d",
     glows: [
       { src: "glow-mint", box: { x: 667.2, y: -312, w: 830.4, h: 624 } },
       { src: "glow-lime", box: { x: -362.4, y: 44, w: 1118.4, h: 632 } },
       { src: "glow-deep", box: { x: -286.8, y: -282, w: 704.8, h: 468 } },
     ],
-    logo: { x: 476, y: 166.79, w: 360, h: 146.422 },
+    logo: { x: 446, y: 155, w: 419, h: 170 },
   },
 };
 
 export function BcgArt({ variant }: { variant: Variant }) {
-  const { glows, logo } = BCG[variant];
+  const { middle, glows, logo } = BCG[variant];
   return (
     <Frame
       variant={variant}
-      background="linear-gradient(to right, #14371d, #3c8c5a 45%, #67da8f)"
+      background={`linear-gradient(to right, #14371d, ${middle} 45%, #67da8f)`}
     >
-      {glows.map(({ src, box }) => (
-        <Layer key={src} src={`/images/case/${src}.svg`} box={box} variant={variant} />
+      {glows.map(({ src, box, drift }) => (
+        <Layer
+          key={src}
+          src={`/images/case/${src}.svg`}
+          box={box}
+          variant={variant}
+          className={drift ? `${motion.drift} ${drift}` : ""}
+        />
       ))}
       <Layer
         src={`/images/case/${variant === "card" ? "card-" : ""}logo-bcg.svg`}
